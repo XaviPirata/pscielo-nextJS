@@ -11,7 +11,6 @@ export default function WhatsAppButton() {
     setIsMounted(true);
   }, []);
 
-  // TODO: Reemplaza este número con tu número de WhatsApp real.
   const phoneNumber = "5493518148668";
   const message = "Hola, me gustaría saber más sobre sus servicios.";
 
@@ -19,7 +18,6 @@ export default function WhatsAppButton() {
     message
   )}`;
 
-  // Función de tracking para GTM
   const handleWhatsAppClick = () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (typeof window !== "undefined" && (window as Record<string, any>).dataLayer) {

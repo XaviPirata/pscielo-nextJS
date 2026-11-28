@@ -201,7 +201,7 @@
     font-weight: 400 !important;
   }
   
-  /* GARANTÍA DE TEMAS - FORZAR APLICACIÓN */
+  /* Esquema de color según tema */
   html.light {
     color-scheme: light;
   }
@@ -209,12 +209,11 @@
     color-scheme: dark;
   }
   
-  /* Transiciones suaves para cambio de tema - OPTIMIZADO para no interferir con animaciones */
+  /* Transición de tema */
   html, body {
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   
-  /* Aplicar transiciones solo a elementos específicos que las necesiten */
   a, button:not([data-framer-motion]), input, textarea, select {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
@@ -256,20 +255,17 @@
   left: 60%;
 }
 
-/* === Inicio: Animación de Fondo de Nubes === */
-
-/* Contenedor que se aplicará a las secciones */
+/* Fondo de nubes animadas */
 .fondo-nubes-animado {
-  background-color: #cde0dd; /* Nuestro color celeste pastel */
+  background-color: #cde0dd;
   background-image: url('/imagenes/nubes-transparentes.png');
   background-repeat: repeat-x;
   background-position: 0 0;
   animation: mover-nubes 500s linear infinite;
 }
 
-/* En modo oscuro, usamos las nubes negras con animación */
 .dark .fondo-nubes-animado {
-  background-color: #000000; /* Fondo negro para la noche */
+  background-color: #000000;
   background-image: url('/imagenes/nubesNegrasNoche3.png');
   background-repeat: repeat;
   background-size: auto;
@@ -277,7 +273,6 @@
   animation: nubes-noche-movimiento 60s linear infinite;
 }
 
-/* Definición del movimiento del fondo */
 @keyframes mover-nubes {
   from {
     background-position: 0 0;
@@ -286,9 +281,7 @@
     background-position: -20000px 0;
   }
 }
-/* === Animación de Nubes Nocturnas === */
 
-/* Animación específica para las nubes negras del modo dark */
 @keyframes nubes-noche-movimiento {
   0% {
     background-position: 0 0;
@@ -298,9 +291,7 @@
   }
 }
 
-/* === Fin: Animación de Fondo de Nubes === */
-
-/* === Inicio: Animación de Pajaritos Caminando === */
+/* Animación de aves caminando */
 @keyframes walkAcrossScreen {
   0% {
     transform: translateX(-150px);
@@ -349,9 +340,7 @@
   animation-delay: 2.2s;
 }
 
-/* === Fin: Animación de Pajaritos Caminando === */
-
-/* === Inicio: Optimizaciones Mobile === */
+/* Ajustes responsive mobile */
 @media (max-width: 768px) {
   /* Scroll suave nativo en mobile con momentum */
   html {
@@ -442,25 +431,18 @@
     line-height: 1.1;
   }
 }
-/* === Fin: Optimizaciones Mobile === */
-
-/* === Inicio: Cursor Personalizado === */
-/* Cursor personalizado basado en https://codepen.io/timjackleus/pen/EbGBLp */
-/* SOLO PARA DESKTOP - No aplicar en móvil */
-
+/* Cursor personalizado (desktop) */
 @media (min-width: 769px) {
-  /* Ocultar cursor por defecto SOLO en desktop */
   html, body, * {
     cursor: none !important;
   }
 
-  /* Cursor principal */
   .cursor {
     left: 0;
     top: 0;
     width: 20px;
     height: 20px;
-    background-color: #F9A8D4; /* Color principal solicitado */
+    background-color: #F9A8D4;
     position: fixed;
     border-radius: 50%;
     pointer-events: none;
@@ -469,30 +451,26 @@
     transition: transform 0.1s ease-out;
   }
 
-  /* Cursor follower (más pequeño) */
   .cursor__follower {
     transition: transform 0.4s ease-out;
     width: 8px;
     height: 8px;
-    background-color: #eee2a2 !important; /* Color follower solicitado */
+    background-color: #eee2a2 !important;
     border-radius: 50%;
   }
 
-  /* Efectos hover para elementos interactivos */
   .cursor--hover {
     transform: scale(1.5);
-    background-color: #fa5db2 !important; /* Color más oscuro en hover */
+    background-color: #fa5db2 !important;
   }
 
   .cursor__follower--hover {
     transform: scale(2);
-    background-color: #fddd5a !important; /* Color más brillante en hover */
+    background-color: #fddd5a !important;
   }
 }
 
-/* === Fin: Cursor Personalizado === */
-
-/* === Inicio: Efecto de Pelado de Papel - SOLO MÓVIL === */
+/* Transición de capas en mobile */
 @media (max-width: 767px) {
   .paper-container {
     perspective: 1500px;
@@ -551,9 +529,7 @@
     opacity: 1;
   }
 }
-/* === Fin: Efecto de Pelado de Papel === */
-
-/* === Scrollbar Hide Utility === */
+/* Utilidad para ocultar barra de scroll */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;

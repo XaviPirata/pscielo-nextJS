@@ -51,7 +51,6 @@ export default function SmoothScrollManager() {
 
       animationRef.current = animate(startY, targetY, {
         duration,
-        // easeOutExpo — arranque rápido, aterrizaje suave
         ease: [0.16, 1, 0.3, 1],
         onUpdate: (value: number) => {
           window.scrollTo(0, value);

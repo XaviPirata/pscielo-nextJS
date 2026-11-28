@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import Portal from './portal'; // Importar el Portal
+import Portal from './portal';
 
 type Professional = {
   name: string;
@@ -83,7 +83,6 @@ export const ProfessionalModal = ({ professional, onClose }: ProfessionalModalPr
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            // Backdrop: full screen, centrado, no se toca en desktop
             className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           >
             <motion.div
@@ -92,7 +91,6 @@ export const ProfessionalModal = ({ professional, onClose }: ProfessionalModalPr
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              // Contenido del Modal: Layout responsivo - Mobile más angosto y mejor scroll
               className="relative bg-card rounded-2xl shadow-2xl flex flex-col w-full 
                          max-w-[85vw] h-auto max-h-[80vh] 
                          md:flex-row md:max-w-4xl md:h-[90vh] md:max-h-[600px]"
@@ -130,7 +128,7 @@ export const ProfessionalModal = ({ professional, onClose }: ProfessionalModalPr
                 </motion.div>
               </div>
 
-              {/* Contenido de Texto - Con scroll interno mejorado */}
+              {/* Biografía y detalle */}
               <div className="flex-1 p-4 overflow-y-auto overscroll-contain
                               md:p-8">
                 <h2 className={`font-heading font-bold mb-4 

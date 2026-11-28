@@ -236,7 +236,7 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
     }
   };
 
-  // RENDERIZADO PARA MÓVIL - Carrousel moderno
+  // Vista mobile (carrusel)
   if (isMobile) {
     return (
       <>
@@ -394,7 +394,7 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
     );
   }
 
-  // RENDERIZADO PARA DESKTOP - Grid original
+  // Vista desktop (grilla 2x5)
   return (
     <>
       {/* Grid 2x5 con navegación */}
@@ -449,17 +449,15 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
             onHoverStart={() => setHoveredImage(index)}
             onHoverEnd={() => setHoveredImage(null)}
           >
-            {/* Efectos de gradiente glassmorphism */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/10 opacity-50 z-10" />
             
-            {/* Skeleton loader mejorado */}
+            {/* Skeleton */}
             {!imageLoaded[index] && (
               <div className="absolute inset-0 bg-gradient-to-br from-gray-300 via-gray-200 to-gray-400 animate-pulse">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse" />
               </div>
             )}
             
-            {/* Imagen principal con MÁSCARA MEJORADA */}
             <div className="relative w-full h-full">
               <Image
                 src={imagen.src}
@@ -474,10 +472,8 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
                 onLoad={() => handleImageLoad(startIndex + index)}
               />
               
-              {/* MÁSCARA PRINCIPAL que hace las imágenes menos brillantes */}
               <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-black/30 to-black/50 opacity-50 group-hover:opacity-20 transition-all duration-500" />
               
-              {/* Máscara de color específica */}
               <motion.div 
                 className="absolute inset-0 z-10"
                 style={{ 
@@ -491,9 +487,6 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
               />
             </div>
             
-
-            
-            {/* Overlay con efectos múltiples */}
             <motion.div 
               className="absolute inset-0 z-30"
               animate={{
@@ -504,7 +497,6 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
               transition={{ duration: 0.4 }}
             />
             
-            {/* Texto superpuesto elegante */}
             <motion.div 
               className="absolute bottom-0 left-0 right-0 p-3 md:p-6 z-40"
               initial={{ opacity: 0, y: 20 }}
@@ -519,7 +511,6 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
               </h3>
             </motion.div>
             
-            {/* Indicador de zoom premium */}
             <motion.div 
               className="absolute top-3 right-3 z-40"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -534,7 +525,6 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
               </div>
             </motion.div>
             
-            {/* Efecto de brillo en hover */}
             <motion.div
               className="absolute inset-0 z-10 pointer-events-none"
               style={{
@@ -551,7 +541,7 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
         </div>
       </div>
 
-      {/* Lightbox Modal REVOLUCIONARIO - Solo para desktop */}
+      {/* Lightbox (desktop) */}
       <AnimatePresence>
         {selectedImage !== null && (
           <motion.div
@@ -564,7 +554,6 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
             aria-modal="true"
             aria-label="Galería de imágenes en pantalla completa"
           >
-            {/* Fondo con efecto glassmorphism - CLICK PARA CERRAR */}
             <motion.div
               className="absolute inset-0 bg-black/80 backdrop-blur-xl cursor-pointer"
               initial={{ opacity: 0 }}
@@ -610,7 +599,6 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
               }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Marco con efectos avanzados */}
               <div className="relative w-full h-full max-w-4xl max-h-4xl bg-gradient-to-br from-white/5 to-black/20 backdrop-blur-sm rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
                 
                 {/* Imagen principal */}
@@ -645,9 +633,7 @@ export default function GaleriaInteractiva({ className }: GaleriaInteractivaProp
               </motion.div>
             </motion.div>
             
-            {/* Controles flotantes mejorados */}
-            
-            {/* Botón cerrar - Lado derecho */}
+            {/* Botón cerrar */}
             <motion.button
               onClick={() => setSelectedImage(null)}
               className="fixed top-6 right-6 w-12 h-12 bg-black/40 hover:bg-black/60 backdrop-blur-lg rounded-full flex items-center justify-center transition-all duration-300 text-white hover:scale-110 border border-white/20 z-[9997]"

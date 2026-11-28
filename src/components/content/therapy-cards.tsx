@@ -91,7 +91,6 @@ const therapyCards: TherapyData[] = [
   }
 ];
 
-// Componente con efecto Glow sutil y funcionalidad de modal
 export default function TherapyCards() {
   const [selectedTherapy, setSelectedTherapy] = useState<TherapyData | null>(null);
 
@@ -128,7 +127,7 @@ export default function TherapyCards() {
             onClick={() => handleCardClick(card)}
             layoutId={`therapy-card-container-${card.title}`}
           >
-            {/* Capa de Brillo (Glow Effect) - Restaurada */}
+            {/* Efecto glow en hover */}
             <div className="absolute -inset-1.5 bg-gradient-to-r from-[#FDE68A] to-[#E2D9E2] rounded-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-500 blur-lg pointer-events-none"></div>
             
             {/* Tarjeta Principal con z-index superior */}

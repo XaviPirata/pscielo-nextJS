@@ -18,13 +18,10 @@ async function optimizeOGImage() {
       })
       .toFile(outputPath);
 
-    console.log('✅ Imagen Open Graph optimizada exitosamente!');
-    console.log('📍 Ubicación:', outputPath);
-    
     const stats = require('fs').statSync(outputPath);
-    console.log('📊 Tamaño:', Math.round(stats.size / 1024), 'KB');
+    console.log('Imagen Open Graph generada:', outputPath, `(${Math.round(stats.size / 1024)} KB)`);
   } catch (error) {
-    console.error('❌ Error optimizando imagen:', error);
+    console.error('Error al optimizar la imagen Open Graph:', error);
     process.exit(1);
   }
 }

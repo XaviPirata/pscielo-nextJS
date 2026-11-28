@@ -37,14 +37,14 @@ export default function BallPitBackground() {
 
     const createBalls = () => {
       const balls: Ball[] = [];
-      const count = 70; // casi el doble respecto a 35
+      const count = 70;
       for (let i = 0; i < count; i++) {
         balls.push({
           x: Math.random() * canvas.width,
-          y: Math.random() * (canvas.height * 0.3), // arrancan arriba
+          y: Math.random() * (canvas.height * 0.3),
           vx: (Math.random() - 0.5) * 1.5 * DPR,
           vy: 0,
-          radius: (Math.random() * 8 + 4) * 1.3 * DPR, // +30% tamaño
+          radius: (Math.random() * 8 + 4) * 1.3 * DPR,
           color: COLORS[Math.floor(Math.random() * COLORS.length)],
         });
       }

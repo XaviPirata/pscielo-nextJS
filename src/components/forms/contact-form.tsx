@@ -11,33 +11,25 @@ type FormFields = {
   message: string;
 };
 
-const ENDPOINT = "https://psicodelcielo.com/submit"; // API en tu VPS
+const ENDPOINT = "https://psicodelcielo.com/submit";
 
 export default function ContactForm() {
   const [sending, setSending] = useState(false);
   const [formMessage, setFormMessage] = useState<string>("");
   const formRef = useRef<HTMLFormElement>(null);
   
-  // 🛡️ TURNSTILE: Token de verificación
   const [turnstileToken, setTurnstileToken] = useState<string>("");
   const [turnstileReady, setTurnstileReady] = useState(false);
   const [turnstileStatus, setTurnstileStatus] = useState<string>("Inicializando verificación de seguridad...");
   const [turnstileWidgetKey, setTurnstileWidgetKey] = useState(0);
   const turnstileRetryTimeout = useRef<number | null>(null);
   
-  // 🛡️ PROTECCIÓN ANTI-BOT #1: Timestamp de carga del formulario
   const [formLoadTime, setFormLoadTime] = useState<number>(0);
-  
-  // 🛡️ PROTECCIÓN ANTI-BOT #2: Contador de interacciones
   const [interactionCount, setInteractionCount] = useState(0);
-  
-  // 🛡️ PROTECCIÓN ANTI-BOT #3: Rate limiting en cliente
   const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
-
-  // 🛡️ PROTECCIÓN ANTI-BOT #4: Token de sesión único
   const [sessionToken, setSessionToken] = useState<string>('');
 
-  // Inicializar valores solo en el cliente para evitar hydration mismatch
+  // Inicializar en cliente para evitar diferencias de hidratación
   useEffect(() => {
     setFormLoadTime(Date.now());
     setSessionToken(`${Date.now()}-${Math.random().toString(36).substring(2, 15)}`);
@@ -105,28 +97,24 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
-    // 🛡️ VALIDACIÓN #0: Cloudflare Turnstile Token (MÁXIMA PRIORIDAD)
     if (!turnstileToken) {
       setFormMessage("Por favor, espera un momento mientras validamos tu sesión de seguridad.");
       return;
     }
     
-    // 🛡️ VALIDACIÓN #1: Rate Limiting (máximo 1 envío cada 30 segundos)
     const now = Date.now();
     const timeSinceLastSubmit = now - lastSubmitTime;
-    if (timeSinceLastSubmit < 30000) { // 30 segundos
+    if (timeSinceLastSubmit < 30000) {
       setFormMessage("Por favor, espera un momento antes de enviar otro mensaje.");
       return;
     }
     
-    // 🛡️ VALIDACIÓN #2: Tiempo mínimo en la página (anti-bot rápido)
     const timeOnPage = now - formLoadTime;
-    if (timeOnPage < 3000) { // Menos de 3 segundos = bot
+    if (timeOnPage < 3000) {
       setFormMessage("Por favor, completa el formulario con calma.");
       return;
     }
     
-    // 🛡️ VALIDACIÓN #3: Mínimo de interacciones (debe haber interactuado al menos 3 veces)
     if (interactionCount < 3) {
       setFormMessage("Por favor, completa todos los campos del formulario.");
       return;
@@ -135,13 +123,11 @@ export default function ContactForm() {
     setSending(true);
     setFormMessage("");
 
-    // Tomo valores del formulario
     const fd = new FormData(e.currentTarget);
     
-    // 🛡️ VALIDACIÓN #4: Honeypot (campo oculto)
+    // Honeypot
     const honeypot = String(fd.get("company") || "");
     if (honeypot) {
-      // Bot detectado - hacer como si se enviara pero no enviar nada
       await new Promise(resolve => setTimeout(resolve, 2000));
       setFormMessage("¡Mensaje enviado con éxito! Te responderemos a la brevedad.");
       formRef.current?.reset();
@@ -156,14 +142,12 @@ export default function ContactForm() {
       message: String(fd.get("message") || ""),
     };
 
-    // 🛡️ VALIDACIÓN #5: Validar longitud de campos (anti-spam)
     if (data.name.length > 100 || data.message.length > 2000) {
       setFormMessage("El mensaje es demasiado largo. Por favor, sé más conciso.");
       setSending(false);
       return;
     }
 
-    // 🛡️ VALIDACIÓN #6: Detectar patrones sospechosos (URLs múltiples, caracteres repetidos)
     const urlPattern = /(https?:\/\/[^\s]+)/g;
     const urlMatches = data.message.match(urlPattern) || [];
     if (urlMatches.length > 2) {
@@ -172,13 +156,10 @@ export default function ContactForm() {
       return;
     }
 
-    // Agrego el identificador de sitio + datos de seguridad
     const payload = { 
       ...data, 
       source: "pscielo",
-      // 🛡️ CLOUDFLARE TURNSTILE TOKEN
       turnstileToken,
-      // 🛡️ ENVIAR DATOS DE SEGURIDAD AL BACKEND
       _security: {
         sessionToken,
         timeOnPage,
@@ -201,7 +182,6 @@ export default function ContactForm() {
       });
 
       if (res.ok) {
-        // 🚀 Notificar a Google Tag Manager con TODAS las variables
         if (typeof window !== 'undefined') {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           (window as any).dataLayer = (window as any).dataLayer || [];
@@ -280,7 +260,7 @@ export default function ContactForm() {
       transition={{ duration: 0.25 }}
       suppressHydrationWarning
     >
-      {/* 🛡️ HONEYPOT AVANZADO - Campo invisible para bots */}
+      {/* Honeypot */}
       <input 
         type="text" 
         name="company" 
@@ -290,7 +270,6 @@ export default function ContactForm() {
         aria-hidden="true"
       />
       
-      {/* 🛡️ HONEYPOT #2 - Timestamp oculto */}
       <input 
         type="hidden" 
         name="_timestamp" 
@@ -341,7 +320,7 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* 🛡️ CLOUDFLARE TURNSTILE - Verificación anti-bot */}
+      {/* Cloudflare Turnstile */}
       <div className="relative z-20 flex flex-col items-center gap-3 text-center">
         <div className="relative w-full max-w-[320px]">
           {!turnstileReady && (
