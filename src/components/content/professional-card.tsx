@@ -45,10 +45,10 @@ export const ProfessionalCard = ({ name, title, imageSrc, imageWebp, imagePositi
                 group-hover:opacity-0">
       </div>
 
-      {/* Overlay de Información */}
-      <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 via-black/50 to-transparent p-2 sm:p-3 flex flex-col justify-end z-10">
-        <h3 className="font-heading text-sm sm:text-base md:text-lg font-bold text-white leading-tight">{name}</h3>
-        <p className="card-text text-[10px] sm:text-xs md:text-sm text-white/80 leading-tight line-clamp-2">{title}</p>
+      {/* Overlay de información */}
+      <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/85 via-black/50 to-transparent p-2 sm:p-2.5 flex flex-col justify-end z-10">
+        <h3 className="font-heading text-xs sm:text-sm lg:text-[15px] font-bold text-white leading-tight line-clamp-1">{name}</h3>
+        <p className="card-text text-[10px] lg:text-[11px] text-white/85 leading-snug line-clamp-2">{title}</p>
       </div>
     </div>
   );

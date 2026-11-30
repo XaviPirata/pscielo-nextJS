@@ -34,7 +34,7 @@ Su recorrido se sostiene en la solidez académica, pero también en la convicci�
 `
   },
   {
-    name: "Lic.María Laura Teillagorry",
+    name: "Lic. María Laura Teillagorry",
     title: "Co-coordinadora de PsCielo.",
     imageSrc: "/imagenes/professional-3.jpeg",
     imageWebp: "/imagenes/professional-3.webp",
@@ -52,6 +52,7 @@ Su recorrido se sostiene en la solidez académica, pero también en la convicci�
     name: "Lic. Andrea Ruiz",
     title: "Especialista en Mindfulness y Terapia de Aceptación",
     imageSrc: "/imagenes/professional-4.jpeg",
+    imageWebp: "/imagenes/professional-4.webp",
     bio: `MP 8569
 
     Psicóloga con diez años de ejercicio en la práctica clínica, formada en Terapia Cognitivo-Conductual y Terapias Contextuales (Mindfulness y ACT). 
@@ -66,6 +67,7 @@ Su recorrido se sostiene en la solidez académica, pero también en la convicci�
     name: "Lic. Wilson Batista",
     title: "Psicólogo clínico",
     imageSrc: "/imagenes/professional-2.jpeg",
+    imageWebp: "/imagenes/professional-2.webp",
     bio: `MP 15340
     
     Profesor (ISARM-Misiones) y Licenciado en Psicología (UNC). 
@@ -80,6 +82,7 @@ Su recorrido se sostiene en la solidez académica, pero también en la convicci�
     name: "Lic. Mauricio Palamedi Nazabal",
     title: "Psicólogo clínico.",
     imageSrc: "/imagenes/professional-5.jpeg",
+    imageWebp: "/imagenes/professional-5.webp",
     bio: `MP 13124
     
     Psicólogo con enfoque integrativo y experiencia en el acompañamiento de jóvenes y adultos en procesos de cambio y crecimiento personal. 
@@ -127,6 +130,67 @@ Lic. en Psicología y Danza Movimiento Terapeuta.
 Enfoque Humanista Gestalt y Neurociencia integrativa.
 Psicoterapia en Movimiento.
 Atención a personas jóvenes y adultas, individual y grupal.`
+  },
+  {
+    name: "Lic. Melina Hasicic",
+    title: "Terapias conductuales contextuales · ACT · Regulación emocional",
+    imageSrc: "/imagenes/melina-hasicic.jpeg",
+    imageWebp: "/imagenes/melina-hasicic.webp",
+    imagePosition: "center 22%",
+    bio: `MP 10376
+
+Atención a jóvenes y adultos.
+Formación en terapias conductuales contextuales y Terapia de Aceptación y Compromiso (ACT).
+Trabajo enfocado en regulación emocional y vínculos.`
+  },
+  {
+    name: "Lic. Yamila Buffa",
+    title: "Psicóloga · Enfoque integrativo · Orientación vocacional",
+    imageSrc: "/imagenes/yamila-buffa.jpeg",
+    imageWebp: "/imagenes/yamila-buffa.webp",
+    imagePosition: "center 20%",
+    bio: `MP 13493
+
+Psicóloga con enfoque integrativo.
+Atención a adolescentes y jóvenes adultos.
+Realiza procesos de orientación y reorientación vocacional.`
+  },
+  {
+    name: "Lic. María Paula Lucero",
+    title: "Psicoterapia individual · Psicooncología infanto-juvenil y adultos",
+    imageSrc: "/imagenes/maria-paula-lucero.jpeg",
+    imageWebp: "/imagenes/maria-paula-lucero.webp",
+    imagePosition: "center 20%",
+    bio: `MP 16160
+
+Psicoterapia individual para jóvenes y adultos.
+Psicooncología infanto-juvenil y adultos.
+Maestrando en Psicooncología en la Universidad Favaloro.`
+  },
+  {
+    name: "Lic. Trinidad Abad",
+    title: "Enfoque integrativo · Terapia Gestalt y terapias contextuales",
+    imageSrc: "/imagenes/trinidad-abad.jpeg",
+    imageWebp: "/imagenes/trinidad-abad.webp",
+    imagePosition: "center 18%",
+    bio: `MP 13432
+
+Enfoque integrativo.
+Formación en Terapia Gestalt y terapias conductuales contextuales.
+Atención a jóvenes y adultos.`
+  },
+  {
+    name: "Lic. Sol Michelin",
+    title: "Enfoque integrativo · Salud materna · Aptos psicológicos",
+    imageSrc: "/imagenes/sol-michelin.jpeg",
+    imageWebp: "/imagenes/sol-michelin.webp",
+    imagePosition: "center 18%",
+    bio: `MP 16272
+
+Enfoque integrativo.
+Atención a adolescentes, jóvenes y adultos.
+Realización de aptos psicológicos.
+Acompañamiento en problemáticas vinculadas a la salud materna.`
   }
 ];
 
@@ -134,23 +198,23 @@ export default function ProfesionalesSection() {
   const [selectedProfessional, setSelectedProfessional] = useState<typeof professionalsData[0] | null>(null);
 
   return (
-    <section id="profesionales" className="fondo-nubes-animado relative w-full flex flex-col items-center justify-start py-6 sm:py-8 md:justify-center md:min-h-screen md:py-6 p-3 sm:p-4 md:p-6 overflow-hidden">
+    <section id="profesionales" className="fondo-nubes-animado relative w-full flex flex-col items-center justify-start py-6 sm:py-8 md:justify-center md:h-screen md:py-4 p-3 sm:p-4 md:px-6 overflow-hidden">
       {/* Estrellitas animadas - Solo en modo dark */}
       <StarsForSection section="profesionales" />
 
       {/* Pajaritos volando aleatorios */}
       <FlyingBirds />
 
-      {/* Título y Descripción - Compactos */}
+      {/* Título y descripción */}
       <motion.div
-        className="text-center mb-4 md:mb-6 max-w-4xl"
+        className="relative z-10 text-center mb-4 md:mb-3 max-w-4xl shrink-0"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
         <motion.h2
-          className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold relative"
+          className="font-heading text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold relative"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -178,21 +242,21 @@ export default function ProfesionalesSection() {
             Conoce a Nuestros Profesionales
           </motion.span>
         </motion.h2>
-        <p className="font-sans text-sm sm:text-base text-muted-foreground mt-1 md:mt-2 max-w-3xl mx-auto px-2 md:px-0">
+        <p className="font-sans text-sm sm:text-base md:text-sm lg:text-base text-muted-foreground mt-1 max-w-3xl mx-auto px-2 md:px-0">
           Un equipo dedicado de expertos en salud mental, comprometidos con tu crecimiento y bienestar.
         </p>
       </motion.div>
 
-      {/* Desktop: Grid 2 filas × 4 columnas */}
-      <div className="w-full max-w-7xl hidden md:grid md:grid-cols-4 gap-3 lg:gap-4 px-2 lg:px-4">
+      {/* Desktop: 3 filas centradas (5 + 5 + 3) ajustadas al viewport */}
+      <div className="relative z-10 w-full max-w-7xl hidden md:flex flex-wrap justify-center gap-2.5 lg:gap-3.5 px-2 lg:px-4">
         {professionalsData.map((prof, index) => (
           <motion.div
             key={prof.name}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.07 }}
-            className="w-full aspect-[3/4] max-h-[38vh]"
+            transition={{ duration: 0.45, delay: index * 0.04 }}
+            className="w-[calc((100%-2.5rem)/5)] lg:w-[calc((100%-3.5rem)/5)] h-[23vh] lg:h-[24.5vh] max-h-[250px]"
           >
             <ProfessionalCard
               name={prof.name}
@@ -206,16 +270,16 @@ export default function ProfesionalesSection() {
         ))}
       </div>
 
-      {/* Mobile: Grid 2 columnas compacto */}
-      <div className="w-full md:hidden grid grid-cols-2 gap-2 px-2">
+      {/* Mobile: 2 columnas con última tarjeta centrada */}
+      <div className="relative z-10 w-full md:hidden flex flex-wrap justify-center gap-2.5 px-2 pb-4">
         {professionalsData.map((prof, index) => (
           <motion.div
             key={prof.name}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="w-full aspect-[3/4]"
+            transition={{ duration: 0.4, delay: index * 0.04 }}
+            className="w-[calc(50%-0.375rem)] aspect-[3/4]"
           >
             <ProfessionalCard
               name={prof.name}
